@@ -1,0 +1,75 @@
+Build a directed adjacency list from the
+prerequisite pairs.
+
+
+CREATE empty graph
+
+FUNCTION add_course(c)
+    IF c NOT IN graph THEN
+        graph[c] = empty list
+    END IF
+END FUNCTION
+
+FUNCTION add_prerequisite(before, after)
+    add_course(before)
+    add_course(after)
+    APPEND after TO graph[before]
+END FUNCTION
+
+FUNCTION in_degree(c)
+    count = 0
+
+    FOR EACH course IN graph
+        FOR EACH next IN graph[course]
+            IF next == c THEN
+                count = count + 1
+            END IF
+        END FOR
+    END FOR
+
+    RETURN count
+END FUNCTION
+
+FUNCTION starting_courses()
+    result = empty list
+
+    FOR EACH course IN graph
+        IF in_degree(course) == 0 THEN
+            APPEND course TO result
+        END IF
+    END FOR
+
+    RETURN result
+END FUNCTION
+
+
+
+
+
+Dry run 
+
+Adjacency List
+Course		Connected Courses
+Basics			OOP, DS
+OOP			    Web
+DS			    Web
+Web			    Capstone
+DB			    Capstone
+Capstone		Empty
+
+
+ In-degree
+Course	                              Incoming Connections		In-degree
+Basics	                             	None	                	 0
+OOP					                    Basics				        1
+DS					                    Basics				        1
+Web					                    OOP, DS				         2
+DB					                    None				        0
+Capstone				                Web, DB				         2
+
+
+Starting Courses
+Condition: In-degree = 0
+- Basics = 0
+- DB = 0
+

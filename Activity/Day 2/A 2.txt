@@ -1,0 +1,85 @@
+
+FUNCTION learning_path_bfs(graph)
+
+    CREATE empty queue
+    CREATE empty result
+
+    FIND in-degree of all courses
+
+    ADD all courses with in-degree 0 TO queue
+
+    WHILE queue is not empty
+
+        REMOVE first course FROM queue
+        APPEND course TO result
+
+        FOR EACH neighbour OF course
+            decrease in-degree by 1
+
+            IF in-degree == 0 THEN
+                ADD neighbour TO queue
+            END IF
+        END FOR
+
+    END WHILE
+
+    RETURN result
+
+END FUNCTION
+
+
+FUNCTION learning_path_dfs(graph)
+
+    CREATE empty visited list
+    CREATE empty result
+
+    FOR EACH course IN graph
+        IF course NOT visited THEN
+            CALL DFS(course)
+        END IF
+    END FOR
+
+    REVERSE result
+
+    RETURN result
+
+END FUNCTION
+
+
+FUNCTION is_valid(order)
+
+    CHECK every prerequisite comes before its course
+
+    IF all conditions are satisfied THEN
+        RETURN TRUE
+    ELSE
+        RETURN FALSE
+    END IF
+
+END FUNCTION
+
+
+
+Dry run
+
+BFS
+
+Step	Queue	                    Removed	        Result
+1	    Basics, DB	                Basics	        Basics
+2	    DB, OOP, DS	                DB	            Basics,DB
+3	    OOP, DS	                    OOP	            Basics, DB, OOP
+4	    DS	                        DS	            Basics, DB, OOP, DS
+5	    Algo, Web	                Algo	        Basics, DB, OOP, DS, Algo
+6	    Web	                        Web	            Basics, DB, OOP, DS, Algo, Web
+7	    Capstone	                Capstone	    Basics, DB, OOP, DS, Algo, Web, Capstone
+
+DFS 
+
+Step	Visited Course	    Result
+1	    Basics	            OOP
+2	    OOP	                Web
+3	    Web	                Capstone
+4	    Capstone	        Return
+5	    DS	                Algo
+6	    Algo	            Return
+7	    DB	                Return

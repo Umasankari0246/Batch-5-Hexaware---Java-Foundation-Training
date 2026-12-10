@@ -1,0 +1,66 @@
+
+FUNCTION find_cycle(graph)
+
+    CREATE empty visited list
+    CREATE empty path list
+
+    FOR EACH course IN graph
+        SET color[course] = WHITE
+    END FOR
+
+    FUNCTION DFS(course)
+
+        SET color[course] = GREY
+        APPEND course TO path
+
+        FOR EACH neighbour IN graph[course]
+
+            IF color[neighbour] == GREY THEN
+                RETURN cycle from neighbour to end of path
+            END IF
+
+            IF color[neighbour] == WHITE THEN
+                result = DFS(neighbour)
+
+                IF result FOUND THEN
+                    RETURN result
+                END IF
+            END IF
+
+        END FOR
+
+        REMOVE course FROM path
+        SET color[course] = BLACK
+
+        RETURN NULL
+
+    END FUNCTION
+
+    FOR EACH course IN graph
+
+        IF color[course] == WHITE THEN
+            result = DFS(course)
+
+            IF result FOUND THEN
+                RETURN result
+            END IF
+        END IF
+
+    END FOR
+
+    RETURN NULL
+
+END FUNCTION
+
+
+
+Dry Run 
+
+Course	    Color	Action
+Basics	    GREY	Start
+OOP	        GREY	Visit
+Web	        GREY	Visit
+Capstone	GREY	Visit
+DS	        GREY	Visit
+Algo	    GREY	Visit
+Capstone	GREY	Found
